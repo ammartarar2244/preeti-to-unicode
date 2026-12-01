@@ -15,7 +15,10 @@
 # 2. Enable Browser Caching (Expires Headers)
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
+    ExpiresDefault "access plus 0 seconds"
+
+    # Never lock HTML pages in long-lived CDN/browser cache
+    ExpiresByType text/html "access plus 0 seconds"
 
     # CSS and JS (1 year)
     ExpiresByType text/css "access plus 1 year"
@@ -60,10 +63,10 @@
     Header set Permissions-Policy "geolocation=(), microphone=(self), camera=()"
 </IfModule>
 
-# 5. Cache-Control for HTML (short cache + revalidation)
+# 5. Cache-Control for HTML (short cache + immediate revalidation)
 <FilesMatch "\.(html)$">
     <IfModule mod_headers.c>
-        Header set Cache-Control "public, max-age=3600, must-revalidate"
+        Header set Cache-Control "public, max-age=300, must-revalidate"
     </IfModule>
 </FilesMatch>
 
