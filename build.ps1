@@ -584,7 +584,7 @@ Write-Host "Regenerated sitemap.xml with <lastmod> timestamps and all blog posts
 
 try {
     Write-Host "Submitting sitemap to Google Search Console API..." -ForegroundColor Cyan
-    $submitScript = "C:\Users\ammar\.gemini\antigravity\brain\50ac6b3e-158e-42dd-a233-0c27db079a0e\scratch\submit_sitemap.ps1"
+    $submitScript = "C:\Users\ammar\.gemini\antigravity\brain\3c379c59-c135-4330-80ca-1853ff355ccf\scratch\submit_gsc_sitemap.ps1"
     if (Test-Path $submitScript) {
         & powershell -ExecutionPolicy Bypass -File $submitScript
     }
