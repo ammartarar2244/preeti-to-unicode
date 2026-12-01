@@ -102,8 +102,8 @@ foreach ($file in $srcFiles) {
                 </p>
             </div>
             <div style="border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
-                <span>📅 $($b.publishDate)</span>
-                <a href="/blog/$($b.slug)/" style="color: var(--primary); text-decoration: none; font-weight: 600;">Read More →</a>
+                <span>&#128197; $($b.publishDate)</span>
+                <a href="/blog/$($b.slug)/" style="color: var(--primary); text-decoration: none; font-weight: 600;">Read More &rarr;</a>
             </div>
         </article>
 "@
@@ -124,10 +124,15 @@ foreach ($file in $srcFiles) {
         }
     }
     
+    # Smart Title Suffix (avoid SERP truncation > 62 chars)
+    $fullTitle = if ($title.Length -le 48 -and $title -notmatch "NepaliTools") { "$title | NepaliTools" } else { $title }
+    
     # Inject variables into Head template
-    $pageHead = $headTemplate.Replace("{{TITLE}}", $title)
+    $pageHead = $headTemplate.Replace("{{FULL_TITLE}}", $fullTitle)
+    $pageHead = $pageHead.Replace("{{TITLE}}", $title)
     $pageHead = $pageHead.Replace("{{META_DESCRIPTION}}", $metaDesc)
     $pageHead = $pageHead.Replace("{{CANONICAL}}", $canonicalUrl)
+    $pageHead = $pageHead.Replace("{{OG_TYPE}}", "website")
     $pageHead = $pageHead.Replace("{{SCHEMA}}", $schemaTag)
     
     # Assemble layout
@@ -157,7 +162,7 @@ foreach ($file in $srcFiles) {
 # Compile individual blog posts
 if (Test-Path "src/data/blogs.json") {
     Write-Host "Compiling individual blog posts..." -ForegroundColor Green
-    $blogsRaw = Get-Content "src/data/blogs.json" -Raw
+    $blogsRaw = [System.IO.File]::ReadAllText("src/data/blogs.json", [System.Text.Encoding]::UTF8)
     $blogs = $blogsRaw | ConvertFrom-Json
     $blogPostTemplate = [System.IO.File]::ReadAllText("templates/blog_post.html", [System.Text.Encoding]::UTF8)
     
@@ -171,6 +176,7 @@ if (Test-Path "src/data/blogs.json") {
         $postSlug = $b.slug
         $postTitle = $b.title
         $postDate = $b.publishDate
+        $postModDate = if ($b.PSObject.Properties["updatedDate"] -and $b.updatedDate) { $b.updatedDate } else { $postDate }
         $postCategory = $b.category
         $postContent = $b.content
         $postExcerpt = $b.excerpt
@@ -182,6 +188,8 @@ if (Test-Path "src/data/blogs.json") {
         $postBody = $postBody.Replace("{{BLOG_CONTENT}}", $postContent)
         $blogTitle = $postTitle
         $blogMetaDesc = $postExcerpt
+        $escapedTitle = $postTitle.Replace('"', '\"')
+        $escapedExcerpt = $postExcerpt.Replace('"', '\"')
         
         $blogSchema = @'
 <script type="application/ld+json">
@@ -190,27 +198,42 @@ if (Test-Path "src/data/blogs.json") {
   "@type": "BlogPosting",
   "headline": "{{TITLE}}",
   "datePublished": "{{DATE}}",
+  "dateModified": "{{MOD_DATE}}",
   "description": "{{EXCERPT}}",
+  "image": "https://nepalilanguagetools.com/assets/images/og-image.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{CANONICAL}}"
+  },
   "author": {
-    "@type": "Organization",
-    "name": "NepaliTools Editorial"
+    "@type": "Person",
+    "name": "Rajesh Tarar"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "NepaliTools"
+    "name": "NepaliTools",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nepalilanguagetools.com/assets/images/icon-192.png"
+    }
   }
 }
 </script>
 '@
-        $blogSchema = $blogSchema.Replace("{{TITLE}}", $postTitle)
-        $blogSchema = $blogSchema.Replace("{{DATE}}", $postDate)
-        $blogSchema = $blogSchema.Replace("{{EXCERPT}}", $postExcerpt)
-        
         $postCanonical = "https://nepalilanguagetools.com/blog/$postSlug/"
+        $blogSchema = $blogSchema.Replace("{{TITLE}}", $escapedTitle)
+        $blogSchema = $blogSchema.Replace("{{DATE}}", $postDate)
+        $blogSchema = $blogSchema.Replace("{{MOD_DATE}}", $postModDate)
+        $blogSchema = $blogSchema.Replace("{{EXCERPT}}", $escapedExcerpt)
+        $blogSchema = $blogSchema.Replace("{{CANONICAL}}", $postCanonical)
         
-        $pageHead = $headTemplate.Replace("{{TITLE}}", $blogTitle)
+        $fullBlogTitle = if ($blogTitle.Length -le 48 -and $blogTitle -notmatch "NepaliTools") { "$blogTitle | NepaliTools" } else { $blogTitle }
+        
+        $pageHead = $headTemplate.Replace("{{FULL_TITLE}}", $fullBlogTitle)
+        $pageHead = $pageHead.Replace("{{TITLE}}", $blogTitle)
         $pageHead = $pageHead.Replace("{{META_DESCRIPTION}}", $blogMetaDesc)
         $pageHead = $pageHead.Replace("{{CANONICAL}}", $postCanonical)
+        $pageHead = $pageHead.Replace("{{OG_TYPE}}", "article")
         $pageHead = $pageHead.Replace("{{SCHEMA}}", $blogSchema)
         
         $finalHTML = $layoutTemplate.Replace("<!-- HEAD -->", $pageHead)
@@ -494,6 +517,21 @@ $sitemapXml = @'
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://nepalilanguagetools.com/nepali-typing/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nepalilanguagetools.com/transliteration/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nepalilanguagetools.com/sitemap/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://nepalilanguagetools.com/blog/</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -501,7 +539,7 @@ $sitemapXml = @'
 '@
 
 if (Test-Path "src/data/blogs.json") {
-    $blogsRaw = Get-Content "src/data/blogs.json" -Raw
+    $blogsRaw = [System.IO.File]::ReadAllText("src/data/blogs.json", [System.Text.Encoding]::UTF8)
     $blogs = $blogsRaw | ConvertFrom-Json
     $currentDate = Get-Date -Format "yyyy-MM-dd"
     $currentDateStr = Get-Date -Format "yyyy-MM-dd"
@@ -509,9 +547,10 @@ if (Test-Path "src/data/blogs.json") {
         if ($b.publishDate -gt $currentDateStr) { continue }
         # Only include in sitemap if the publish date is today or in the past
         if ($b.publishDate -le $currentDate) {
+            $lastmodDate = if ($b.PSObject.Properties["updatedDate"] -and $b.updatedDate) { $b.updatedDate } else { $b.publishDate }
             $sitemapXml += "`r`n  <url>`r`n"
             $sitemapXml += "    <loc>https://nepalilanguagetools.com/blog/$($b.slug)/</loc>`r`n"
-            $sitemapXml += "    <lastmod>$($b.publishDate)</lastmod>`r`n"
+            $sitemapXml += "    <lastmod>$lastmodDate</lastmod>`r`n"
             $sitemapXml += "    <changefreq>monthly</changefreq>`r`n"
             $sitemapXml += "    <priority>0.6</priority>`r`n"
             $sitemapXml += "  </url>"

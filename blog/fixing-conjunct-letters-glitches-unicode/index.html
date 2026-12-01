@@ -7,7 +7,23 @@
 <link rel="canonical" href="https://nepalilanguagetools.com/blog/fixing-conjunct-letters-glitches-unicode/">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="9qUnL6FCCi_w_sXbiP41HB2JghSw1KwlMZm92Pv5XEU">
-<title>Fixing Common Conjunct Letters Glitches in Unicode | NepaliTools</title>
+<title>Fixing Common Conjunct Letters Glitches in Unicode</title>
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fixing Common Conjunct Letters Glitches in Unicode">
+<meta property="og:description" content="Resolve glitches with half-letters and complex Devanagari conjuncts when pasting text.">
+<meta property="og:url" content="https://nepalilanguagetools.com/blog/fixing-conjunct-letters-glitches-unicode/">
+<meta property="og:image" content="https://nepalilanguagetools.com/assets/images/og-image.png">
+<meta property="og:site_name" content="NepaliTools">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fixing Common Conjunct Letters Glitches in Unicode">
+<meta name="twitter:description" content="Resolve glitches with half-letters and complex Devanagari conjuncts when pasting text.">
+<meta name="twitter:image" content="https://nepalilanguagetools.com/assets/images/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -16,6 +32,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#b3002d">
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icon-192.png">
 <script>
     // Initialize Theme immediately to prevent FOUC (Flash of Unstyled Content)
     (function() {
@@ -29,18 +46,27 @@
   "@type": "BlogPosting",
   "headline": "Fixing Common Conjunct Letters Glitches in Unicode",
   "datePublished": "2026-07-08",
+  "dateModified": "2026-12-01",
   "description": "Resolve glitches with half-letters and complex Devanagari conjuncts when pasting text.",
+  "image": "https://nepalilanguagetools.com/assets/images/og-image.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://nepalilanguagetools.com/blog/fixing-conjunct-letters-glitches-unicode/"
+  },
   "author": {
-    "@type": "Organization",
-    "name": "NepaliTools Editorial"
+    "@type": "Person",
+    "name": "Rajesh Tarar"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "NepaliTools"
+    "name": "NepaliTools",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nepalilanguagetools.com/assets/images/icon-192.png"
+    }
   }
 }
 </script>
-
 </head>
 <body>
     <div class="app-layout">
@@ -207,7 +233,7 @@
     </header>
 
     <div style="color: var(--text-muted); font-size: 1.05rem;">
-        <h2>Conjunct Consonants in Devanagari</h2><p>Devanagari script relies heavily on conjunct characters (half-letters joined together, like <code>ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¤</code>, <code>ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚ÂªÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â°</code>). While standard <strong>Nepali Unicode</strong> handles these joins automatically using system font rules, some legacy editors split these characters apart.</p><h2>Best Practices for Clean Text</h2><p>To avoid rendering issues, copy your text and paste it into a clean Unicode editor. If you are prepping files for traditional print publishing, run the text through a <strong>Unicode to Preeti Converter</strong> first. This translates the complex characters into legacy ASCII mappings that traditional print tools can render perfectly.</p>
+        <h2>Conjunct Consonants in Devanagari</h2><p>Devanagari relies heavily on conjunct characters (half-letters joined together, such as <strong>क्त</strong> and <strong>प्र</strong>). While standard <strong>Nepali Unicode</strong> forms these ligatures automatically via OpenType shaping rules, older word processors or poorly converted legacy files can split them apart.</p><h2>Best Practices for Clean Conjuncts</h2><p>Always verify the halanta (<strong>्</strong>, <code>U+094D</code>) sits cleanly between consonants without stray spaces. When converting legacy files, use our <a href="/preeti-to-unicode/">Preeti to Unicode Converter</a> or <a href="/kantipur-to-unicode/">Kantipur to Unicode Converter</a>. If you are preparing files for legacy print software, convert back with our <a href="/unicode-to-preeti/">Unicode to Preeti Converter</a>.</p>
     </div>
 
     <!-- Author Bio Box (E-E-A-T) -->
@@ -269,8 +295,11 @@
                     <li><a href="/preeti-to-unicode/">Preeti to Unicode</a></li>
                     <li><a href="/unicode-to-preeti/">Unicode to Preeti</a></li>
                     <li><a href="/kantipur-to-unicode/">Kantipur to Unicode</a></li>
+                    <li><a href="/unicode-to-kantipur/">Unicode to Kantipur</a></li>
                     <li><a href="/sagarmatha-to-unicode/">Sagarmatha to Unicode</a></li>
+                    <li><a href="/unicode-to-sagarmatha/">Unicode to Sagarmatha</a></li>
                     <li><a href="/himali-to-unicode/">Himali to Unicode</a></li>
+                    <li><a href="/unicode-to-himali/">Unicode to Himali</a></li>
                     <li><a href="/kanchan-to-unicode/">Kanchan to Unicode</a></li>
                     <li><a href="/font-converter/">Legacy Font Converter</a></li>
                     <li><a href="/batch-converter/">Batch Docx Converter</a></li>
@@ -278,32 +307,36 @@
             </div>
 
             <div class="footer-links-col">
-                <h4 class="footer-title">Typing & Translators</h4>
+                <h4 class="footer-title">Typing &amp; Translators</h4>
                 <ul class="footer-links">
                     <li><a href="/english-to-nepali-typing/">English to Nepali Typing</a></li>
+                    <li><a href="/transliteration/">Nepali Transliteration</a></li>
                     <li><a href="/english-to-nepali-translator/">English to Nepali Translator</a></li>
                     <li><a href="/nepali-to-english-translator/">Nepali to English Translator</a></li>
                     <li><a href="/romanized-nepali-to-unicode/">Romanized to Unicode</a></li>
                     <li><a href="/nepali-voice-typing/">Nepali Voice Typing</a></li>
                     <li><a href="/nepali-docs/">Nepali Docs</a></li>
-                    <li><a href="/nepali-typing-practice/">Typing Practice</a></li>
-                    <li><a href="/nepali-typing-speed-test/">Typing Speed Test</a></li>
+                    <li><a href="/preeti-typing-practice/">Preeti Typing Practice</a></li>
+                    <li><a href="/preeti-typing-speed-test/">Preeti Speed Test</a></li>
+                    <li><a href="/nepali-typing-practice/">Unicode Typing Practice</a></li>
                     <li><a href="/lok-sewa-typing-test/">Lok Sewa Exam Simulator</a></li>
                 </ul>
             </div>
 
             <div class="footer-links-col">
-                <h4 class="footer-title">Guides & Resources</h4>
+                <h4 class="footer-title">Guides &amp; Resources</h4>
                 <ul class="footer-links">
-                    <li><a href="/about/">About Us & Standards</a></li>
+                    <li><a href="/about/">About Us &amp; Standards</a></li>
                     <li><a href="/fonts/">Fonts Download Hub</a></li>
                     <li><a href="/guides/">Guides Hub</a></li>
                     <li><a href="/nepali-keyboard-layout/">Keyboard Layouts</a></li>
                     <li><a href="/preeti-keyboard-guide/">Preeti Keyboard Guide</a></li>
                     <li><a href="/unicode-keyboard-guide/">Unicode Keyboard Guide</a></li>
+                    <li><a href="/preeti-character-map/">Preeti Character Map</a></li>
                     <li><a href="/unicode-character-map/">Unicode Character Map</a></li>
                     <li><a href="/preeti-vs-unicode/">Preeti vs Unicode</a></li>
                     <li><a href="/faq/">Frequently Asked Questions</a></li>
+                    <li><a href="/sitemap/">HTML Sitemap</a></li>
                 </ul>
             </div>
         </div>

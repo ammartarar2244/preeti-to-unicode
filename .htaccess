@@ -5,9 +5,6 @@
     # Force trailing slash on directories (prevents duplicate URLs)
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
-
-    # 301 redirect: /transliteration/ -> /english-to-nepali-typing/
-    RewriteRule ^transliteration/?$ /english-to-nepali-typing/ [L,R=301]
 </IfModule>
 
 # 1. Enable Gzip Compression

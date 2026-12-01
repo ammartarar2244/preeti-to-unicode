@@ -3,11 +3,27 @@
 <head>
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Translate standard Devanagari Nepali text to English sentences online. Highly accurate, fast, secure, and free translation tool.">
+<meta name="description" content="Translate Nepali Devanagari text to English online free. Includes built-in Romanized Nepali keyboard so you can type & translate Nepali instantly.">
 <link rel="canonical" href="https://nepalilanguagetools.com/nepali-to-english-translator/">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="9qUnL6FCCi_w_sXbiP41HB2JghSw1KwlMZm92Pv5XEU">
-<title>Nepali to English Translator Online - Free Translation | NepaliTools</title>
+<title>Nepali to English Translator – Free Online Translation</title>
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nepali to English Translator – Free Online Translation">
+<meta property="og:description" content="Translate Nepali Devanagari text to English online free. Includes built-in Romanized Nepali keyboard so you can type & translate Nepali instantly.">
+<meta property="og:url" content="https://nepalilanguagetools.com/nepali-to-english-translator/">
+<meta property="og:image" content="https://nepalilanguagetools.com/assets/images/og-image.png">
+<meta property="og:site_name" content="NepaliTools">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nepali to English Translator – Free Online Translation">
+<meta name="twitter:description" content="Translate Nepali Devanagari text to English online free. Includes built-in Romanized Nepali keyboard so you can type & translate Nepali instantly.">
+<meta name="twitter:image" content="https://nepalilanguagetools.com/assets/images/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -16,6 +32,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#b3002d">
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icon-192.png">
 <script>
     // Initialize Theme immediately to prevent FOUC (Flash of Unstyled Content)
     (function() {
@@ -43,17 +60,32 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is this translation service free to use?",
+        "name": "Can I type Nepali using an English keyboard inside this translator?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, our Nepali to English translation tool is 100% free with no daily limits or login requirements."
+          "text": "Yes! The Nepali input box includes built-in phonetic Romanized typing — type Nepali words using English letters (e.g., 'nepal') and they convert to Devanagari automatically before translating to English."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my Nepali text is written in Preeti or Kantipur font?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "First convert your legacy Preeti or Kantipur text to standard Unicode using our Preeti to Unicode or Kantipur to Unicode converter, then paste the Devanagari Unicode text here for accurate English translation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use online translation for official embassy or visa documents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Embassies and universities require certified translations stamped by a licensed Notary Public in Kathmandu. Use our free online tool for casual letters, news, study notes, and quick drafts."
         }
       }
     ]
   }
 ]
 </script>
-
 </head>
 <body>
     <div class="app-layout">
@@ -203,10 +235,10 @@
     <div class="tool-header">
         <h1 class="tool-title">Nepali to English Translator</h1>
         <div style="display: flex; justify-content: center; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">
-            <span>📅 Last Updated: July 2026</span>
+            <span>📅 Last Updated: December 2026</span>
             <span>✍️ Author: Rajesh Tarar</span>
         </div>
-        <p class="tool-desc">Type or paste Nepali Devanagari text below and click **Translate** to translate it into standard English instantly.</p>
+        <p class="tool-desc">Type or paste Nepali Devanagari text below and click <strong>Translate</strong> to convert it into clear, natural English instantly — with a built-in phonetic Nepali keyboard.</p>
     </div>
 
     <!-- Translator Card -->
@@ -222,7 +254,7 @@
                 <!-- Interactive interceptor layout typing is Romanized to help typing Nepali -->
                 <textarea class="editor-textarea nepali-font" id="trans-input" placeholder="यहाँ नेपाली लेख्नुहोस् (उदा: नेपालमा स्वागत छ)..." autofocus></textarea>
                 <div class="editor-footer" style="justify-content: space-between;">
-                    <span>Press **Translate** to start</span>
+                    <span>Press <strong>Translate</strong> to start</span>
                     <button class="action-btn primary" id="trans-submit">Translate</button>
                 </div>
             </div>
@@ -243,9 +275,25 @@
     </div>
 
     <article style="max-width: 900px; margin: 40px auto 0 auto; line-height: 1.8;">
-        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 16px; color: var(--text-color);">High-Speed Nepali to English Translation Online</h2>
+        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 16px; color: var(--text-color);">Instant Nepali to English Translation (With Phonetic Keyboard)</h2>
         <p style="margin-bottom: 16px; color: var(--text-muted);">
-            Our translation utility helps you translate Devanagari scripts, official government letters, or social media posts into standard English. No sign-up, secure browser-based execution.
+            Our free <strong>Nepali to English Translator</strong> makes it effortless to translate Nepali Devanagari text, news articles, notices, messages, and personal letters into clear English. Even if you don't have a Nepali keyboard installed on your PC or Mac, simply type phonetically in English letters inside the Nepali box above — our built-in Romanized engine converts your words into Devanagari automatically.
+        </p>
+
+        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-top: 24px; margin-bottom: 12px; color: var(--text-color);">How to Translate Preeti or Kantipur Documents to English</h3>
+        <ol style="margin-left: 22px; margin-bottom: 24px; color: var(--text-muted);">
+            <li style="margin-bottom: 8px;">If your document is formatted in legacy Preeti or Kantipur font (looks like <code>g]kfn</code> when copied), first convert it using our <a href="/preeti-to-unicode/" style="color: var(--primary); font-weight: 600;">Preeti to Unicode</a> or <a href="/kantipur-to-unicode/" style="color: var(--primary); font-weight: 600;">Kantipur to Unicode</a> tool.</li>
+            <li style="margin-bottom: 8px;">Paste the clean Devanagari Unicode text into the <strong>Nepali Text Input</strong> box above.</li>
+            <li style="margin-bottom: 8px;">Click <strong>Translate</strong> to receive an instant, accurate English translation, then click <strong>Copy Text</strong>.</li>
+        </ol>
+
+        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-top: 24px; margin-bottom: 12px; color: var(--text-color);">Online Translation vs. Certified Notary Translation in Kathmandu</h3>
+        <p style="margin-bottom: 16px; color: var(--text-muted);">
+            Online translation is ideal for everyday communication, studying, reading Nepali portals, and drafting emails. However, if you are submitting citizenship certificates (नागरिकता), academic transcripts, or marriage certificates to an embassy or university, you will need a stamped Notary Public translation. Read our complete guide on <a href="/blog/nepali-to-english-translation-kathmandu/" style="color: var(--primary); font-weight: 600;">Nepali to English Translation in Kathmandu (Notary vs. Online)</a>.
+        </p>
+
+        <p style="color: var(--text-muted);">
+            Need to translate English into Nepali instead? Switch to our <a href="/english-to-nepali-translator/" style="color: var(--primary); font-weight: 600;">English to Nepali Translator</a> or dictate directly with <a href="/nepali-voice-typing/" style="color: var(--primary); font-weight: 600;">Nepali Voice Typing</a>.
         </p>
     </article>
 </div>
@@ -292,8 +340,11 @@
                     <li><a href="/preeti-to-unicode/">Preeti to Unicode</a></li>
                     <li><a href="/unicode-to-preeti/">Unicode to Preeti</a></li>
                     <li><a href="/kantipur-to-unicode/">Kantipur to Unicode</a></li>
+                    <li><a href="/unicode-to-kantipur/">Unicode to Kantipur</a></li>
                     <li><a href="/sagarmatha-to-unicode/">Sagarmatha to Unicode</a></li>
+                    <li><a href="/unicode-to-sagarmatha/">Unicode to Sagarmatha</a></li>
                     <li><a href="/himali-to-unicode/">Himali to Unicode</a></li>
+                    <li><a href="/unicode-to-himali/">Unicode to Himali</a></li>
                     <li><a href="/kanchan-to-unicode/">Kanchan to Unicode</a></li>
                     <li><a href="/font-converter/">Legacy Font Converter</a></li>
                     <li><a href="/batch-converter/">Batch Docx Converter</a></li>
@@ -301,32 +352,36 @@
             </div>
 
             <div class="footer-links-col">
-                <h4 class="footer-title">Typing & Translators</h4>
+                <h4 class="footer-title">Typing &amp; Translators</h4>
                 <ul class="footer-links">
                     <li><a href="/english-to-nepali-typing/">English to Nepali Typing</a></li>
+                    <li><a href="/transliteration/">Nepali Transliteration</a></li>
                     <li><a href="/english-to-nepali-translator/">English to Nepali Translator</a></li>
                     <li><a href="/nepali-to-english-translator/">Nepali to English Translator</a></li>
                     <li><a href="/romanized-nepali-to-unicode/">Romanized to Unicode</a></li>
                     <li><a href="/nepali-voice-typing/">Nepali Voice Typing</a></li>
                     <li><a href="/nepali-docs/">Nepali Docs</a></li>
-                    <li><a href="/nepali-typing-practice/">Typing Practice</a></li>
-                    <li><a href="/nepali-typing-speed-test/">Typing Speed Test</a></li>
+                    <li><a href="/preeti-typing-practice/">Preeti Typing Practice</a></li>
+                    <li><a href="/preeti-typing-speed-test/">Preeti Speed Test</a></li>
+                    <li><a href="/nepali-typing-practice/">Unicode Typing Practice</a></li>
                     <li><a href="/lok-sewa-typing-test/">Lok Sewa Exam Simulator</a></li>
                 </ul>
             </div>
 
             <div class="footer-links-col">
-                <h4 class="footer-title">Guides & Resources</h4>
+                <h4 class="footer-title">Guides &amp; Resources</h4>
                 <ul class="footer-links">
-                    <li><a href="/about/">About Us & Standards</a></li>
+                    <li><a href="/about/">About Us &amp; Standards</a></li>
                     <li><a href="/fonts/">Fonts Download Hub</a></li>
                     <li><a href="/guides/">Guides Hub</a></li>
                     <li><a href="/nepali-keyboard-layout/">Keyboard Layouts</a></li>
                     <li><a href="/preeti-keyboard-guide/">Preeti Keyboard Guide</a></li>
                     <li><a href="/unicode-keyboard-guide/">Unicode Keyboard Guide</a></li>
+                    <li><a href="/preeti-character-map/">Preeti Character Map</a></li>
                     <li><a href="/unicode-character-map/">Unicode Character Map</a></li>
                     <li><a href="/preeti-vs-unicode/">Preeti vs Unicode</a></li>
                     <li><a href="/faq/">Frequently Asked Questions</a></li>
+                    <li><a href="/sitemap/">HTML Sitemap</a></li>
                 </ul>
             </div>
         </div>
